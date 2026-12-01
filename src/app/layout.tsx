@@ -2,6 +2,7 @@ import { AppBar, Box, Drawer, IconButton, List, ListItemButton, ListItemText, To
 import MenuIcon from '@mui/icons-material/Menu'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useUiStore } from '@/app/model/ui-store'
+import { useCaseFilterStore } from '@/features/case-filter'
 
 const DRAWER_WIDTH = 220
 
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 export function AppLayout() {
   const sidebarOpen = useUiStore((s) => s.sidebarOpen)
   const toggleSidebar = useUiStore((s) => s.toggleSidebar)
+  const resetCaseFilter = useCaseFilterStore((s) => s.reset)
 
   return (
     <Box sx={{ display: 'flex' }}>
@@ -44,6 +46,10 @@ export function AppLayout() {
               component={NavLink}
               to={item.to}
               end={item.to === '/'}
+              // 入り口による保持ポリシー：メニューから案件一覧へ入るときは「新しい作業」として
+              // 絞り込み条件をリセットする。詳細からブラウザの戻るで戻る場合は store が
+              // そのまま残るので条件は保持される（docs/06-state-policy.md）。
+              onClick={item.to === '/cases' ? resetCaseFilter : undefined}
               sx={{ '&.active': { bgcolor: 'action.selected', fontWeight: 'bold' } }}
             >
               <ListItemText primary={item.label} />

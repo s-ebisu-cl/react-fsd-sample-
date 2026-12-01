@@ -11,6 +11,7 @@
 - [dirty（未保存の変更）と離脱時の処理](docs/03-dirty-handling.md)
 - [FSD構成（層・スライスと、前の構成との対応）](docs/04-fsd-structure.md)
 - [書き方・部品を機械的に揃える仕組み](docs/05-consistency-tooling.md)
+- [状態の置き場と保持ポリシー](docs/06-state-policy.md)
 
 ## 動かし方
 
