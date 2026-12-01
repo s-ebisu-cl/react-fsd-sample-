@@ -35,16 +35,136 @@ npm run depcruise      # FSD の依存ルールだけを検査
 
 ## フォルダ構成（FSD）
 
+プロジェクト全体（ファイル単位まで）：
+
 ```
-src/
-├── app/        組み立て（router / provider / layout）
-├── pages/      画面（下の層を組み立てるだけ）
-├── widgets/    大きな部品（案件テーブル、集計カード、取引先テーブル）
-├── features/   ユーザーの操作（登録・更新・削除・絞り込み）
-├── entities/   業務データ（案件・取引先：型、取得、フォーム、表示部品）
-└── shared/     共通層（ui 部品、api 基盤、lib、config）
-server/         API サーバー（Express + Postgres）
-openapi.yaml    API の定義元（ここからクライアントを生成）
+react-fsd-sample/
+├── index.html                  # エントリHTML
+├── vite.config.ts              # Vite 設定（/api プロキシ、@ エイリアス）
+├── tsconfig.json               # TypeScript 設定（strict、@/* パス）
+├── package.json
+│
+├── openapi.yaml                # API の定義元（Express 実装と対応）
+├── orval.config.ts             # OpenAPI → クライアント生成の設定
+│
+├── eslint.config.js            # ESLint（flat config）
+├── .prettierrc.json            # Prettier（整形ルール）
+├── .prettierignore             # 整形の対象外（生成物など）
+├── .dependency-cruiser.cjs     # 依存方向の自動検査ルール
+├── .storybook/
+│   ├── main.ts                 # Storybook 設定（stories の場所）
+│   └── preview.tsx             # 全 story への MUI テーマ適用
+├── .github/workflows/
+│   └── ci.yml                  # CI（check + Storybook ビルド）
+│
+├── server/                     # API サーバー（フロントとは独立）
+│   ├── index.ts                # Express のエンドポイント（/api/cases, /api/clients）
+│   └── db.ts                   # Postgres（PGlite）の初期化と seed 投入
+│
+├── docs/                       # 解説ドキュメント（01〜05）
+│
+└── src/
+    ├── main.tsx                # 起動点（Router と Provider の接続）
+    ├── vite-env.d.ts
+    │
+    ├── app/                    # 組み立て層
+    │   ├── router.tsx          # ルーティング定義
+    │   ├── provider.tsx        # QueryClient・MUI テーマの Provider
+    │   ├── layout.tsx          # 共通レイアウト（ヘッダー＋サイドメニュー）
+    │   └── model/
+    │       └── ui-store.ts     # 全体 UI 状態（サイドバー開閉、Zustand）
+    │
+    ├── pages/                  # 画面（下の層を組み立てるだけ）
+    │   ├── dashboard/
+    │   │   ├── index.ts        # 公開API
+    │   │   └── ui/dashboard-page.tsx
+    │   ├── case-list/
+    │   │   ├── index.ts
+    │   │   └── ui/case-list-page.tsx        # widgets/case-table + features/case-filter を配置
+    │   ├── case-detail/
+    │   │   ├── index.ts
+    │   │   └── ui/case-detail-page.tsx      # features/case-delete を配置
+    │   ├── case-create/
+    │   │   ├── index.ts
+    │   │   └── ui/case-create-page.tsx      # entities のフォーム + features/case-create を接続
+    │   ├── case-edit/
+    │   │   ├── index.ts
+    │   │   └── ui/case-edit-page.tsx
+    │   └── client-list/
+    │       ├── index.ts
+    │       └── ui/client-list-page.tsx
+    │
+    ├── widgets/                # 画面を構成する大きな部品
+    │   ├── case-table/
+    │   │   ├── index.ts
+    │   │   └── ui/
+    │   │       ├── case-table.tsx           # 案件テーブル（表示専念、データは props）
+    │   │       └── case-table.stories.tsx
+    │   ├── client-table/
+    │   │   ├── index.ts
+    │   │   └── ui/client-table.tsx
+    │   └── dashboard-stats/
+    │       ├── index.ts
+    │       └── ui/
+    │           ├── stat-cards.tsx           # 件数・金額・ステータス別の集計カード
+    │           └── stat-cards.stories.tsx
+    │
+    ├── features/               # ユーザーの操作
+    │   ├── case-create/
+    │   │   ├── index.ts
+    │   │   └── api/use-create-case.ts       # 登録の mutation フック
+    │   ├── case-update/
+    │   │   ├── index.ts
+    │   │   └── api/use-update-case.ts       # 更新の mutation フック
+    │   ├── case-delete/
+    │   │   ├── index.ts
+    │   │   └── api/use-delete-case.ts       # 削除の mutation フック
+    │   └── case-filter/
+    │       ├── index.ts
+    │       ├── model/case-filter-store.ts   # 絞り込み条件（Zustand）
+    │       └── ui/case-filter-bar.tsx       # キーワード・ステータスの入力欄
+    │
+    ├── entities/               # 業務データの単位
+    │   ├── case/
+    │   │   ├── index.ts        # 公開API（外はここ経由でのみ参照）
+    │   │   ├── model/
+    │   │   │   ├── types.ts    # CaseItem / CaseInput、ステータス・優先度の定義
+    │   │   │   └── schema.ts   # フォームの Zod スキーマ（バリデーション定義元）
+    │   │   ├── api/
+    │   │   │   ├── case-api.ts        # 入口（http / local の切替）
+    │   │   │   ├── case-http-api.ts   # http 実装（Orval 生成クライアントのラッパー）
+    │   │   │   ├── case-local-api.ts  # local 実装（ブラウザ内蔵 Postgres へ SQL）
+    │   │   │   └── use-cases.ts       # 取得フック（useCases / useCase）とクエリキー
+    │   │   └── ui/
+    │   │       ├── case-form.tsx      # 登録・編集共通フォーム（dirty 処理含む）
+    │   │       ├── status-chip.tsx    # ステータス・優先度の色付き表示
+    │   │       └── status-chip.stories.tsx
+    │   └── client/
+    │       ├── index.ts
+    │       ├── model/types.ts         # Client 型
+    │       └── api/
+    │           ├── client-api.ts      # 入口（http / local の切替）
+    │           ├── client-http-api.ts
+    │           ├── client-local-api.ts
+    │           └── use-clients.ts     # 取得フック（useClients）
+    │
+    └── shared/                 # 業務に依存しない共通層
+        ├── ui/
+        │   ├── feedback.tsx           # PageHeader / Loading / Error / Empty 表示
+        │   ├── confirm-dialog.tsx     # 確認ダイアログ（共通部品）
+        │   └── confirm-dialog.stories.tsx
+        ├── api/
+        │   ├── http-mutator.ts        # 生成クライアント用 fetch（共通作法の集約）
+        │   ├── local-db.ts            # ブラウザ内蔵 Postgres（PGlite）の初期化と seed
+        │   ├── query-client.ts        # TanStack Query のクライアント設定
+        │   └── generated/             # Orval の生成物（手で編集しない）
+        │       ├── endpoints.ts       # 生成クライアント（listCases 等）
+        │       └── model/             # 生成された型（CaseItem, CaseInput, Client 他）
+        ├── lib/
+        │   ├── format.ts              # 金額・日付の整形
+        │   └── use-debounced-value.ts # 入力遅延用フック
+        └── config/
+            └── env.ts                 # 環境変数の読み取り（VITE_DATA_MODE 等）
 ```
 
 依存は下向きのみ、他スライスの参照は index.ts（公開API）経由のみ。
