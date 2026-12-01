@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: 業務アプリサンプル API
+  version: 1.0.0
+  description: |
+    server/index.ts（Express + Postgres）の API 定義。
+    この定義から Orval でクライアント（src/shared/api/generated）を自動生成する。
+    API を変えたら、まずこのファイルを直して `npm run gen:api` を実行する。
+paths:
+  /api/cases:
+    get:
+      operationId: listCases
+      summary: 案件一覧を取得
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CaseItem'
+    post:
+      operationId: createCase
+      summary: 案件を登録
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseItem'
+  /api/cases/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getCase
+      summary: 案件詳細を取得
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseItem'
+        '404':
+          description: Not Found
+    put:
+      operationId: updateCase
+      summary: 案件を更新
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseInput'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseItem'
+        '404':
+          description: Not Found
+    delete:
+      operationId: deleteCase
+      summary: 案件を削除
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+  /api/clients:
+    get:
+      operationId: listClients
+      summary: 取引先一覧を取得
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Client'
+components:
+  schemas:
+    CaseItem:
+      type: object
+      required: [id, title, clientName, assignee, status, priority, dueDate, amount, notes, updatedAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        clientName:
+          type: string
+        assignee:
+          type: string
+        status:
+          type: string
+          enum: [未着手, 進行中, 保留, 完了]
+        priority:
+          type: string
+          enum: [高, 中, 低]
+        dueDate:
+          type: string
+          format: date
+        amount:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+        updatedAt:
+          type: string
+    CaseInput:
+      type: object
+      required: [title, clientName, assignee, status, priority, dueDate, amount, notes]
+      properties:
+        title:
+          type: string
+        clientName:
+          type: string
+        assignee:
+          type: string
+        status:
+          type: string
+          enum: [未着手, 進行中, 保留, 完了]
+        priority:
+          type: string
+          enum: [高, 中, 低]
+        dueDate:
+          type: string
+          format: date
+        amount:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+    Client:
+      type: object
+      required: [id, name, industry, contactPerson, phone]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        industry:
+          type: string
+        contactPerson:
+          type: string
+        phone:
+          type: string
