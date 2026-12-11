@@ -10,18 +10,23 @@ import { ErrorState } from '@/shared/ui/feedback'
 
 // ルーティング定義は app/router.tsx に集約する。
 // pages は下の層（widgets / features / entities / shared）を組み立てるだけ。
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <AppLayout />,
-    children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'cases', element: <CaseListPage /> },
-      { path: 'cases/new', element: <CaseCreatePage /> },
-      { path: 'cases/:id', element: <CaseDetailPage /> },
-      { path: 'cases/:id/edit', element: <CaseEditPage /> },
-      { path: 'clients', element: <ClientListPage /> },
-      { path: '*', element: <ErrorState message="ページが見つかりません" /> },
-    ],
-  },
-])
+// basename はビルド時の base（GitHub Pages では /<リポジトリ名>/）に合わせる。
+// これがないと Pages のサブパス配信で全画面「ページが見つかりません」になる。
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <AppLayout />,
+      children: [
+        { index: true, element: <DashboardPage /> },
+        { path: 'cases', element: <CaseListPage /> },
+        { path: 'cases/new', element: <CaseCreatePage /> },
+        { path: 'cases/:id', element: <CaseDetailPage /> },
+        { path: 'cases/:id/edit', element: <CaseEditPage /> },
+        { path: 'clients', element: <ClientListPage /> },
+        { path: '*', element: <ErrorState message="ページが見つかりません" /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+)
