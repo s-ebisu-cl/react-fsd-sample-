@@ -2,7 +2,7 @@ import { AppBar, Box, Drawer, IconButton, List, ListItemButton, ListItemText, To
 import MenuIcon from '@mui/icons-material/Menu'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useUiStore } from '@/app/model/ui-store'
-import { useCaseFilterStore } from '@/features/case-filter'
+import { useCaseFilterStore } from '@/feature/case-list'
 
 const DRAWER_WIDTH = 220
 

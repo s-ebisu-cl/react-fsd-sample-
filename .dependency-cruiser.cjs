@@ -1,12 +1,13 @@
 /**
- * dependency-cruiser 設定：FSD（Feature-Sliced Design）の依存ルールを機械的に検査する。
+ * dependency-cruiser 設定：フォルダ構成の依存ルールを機械的に検査する。
  * 口約束の規約は崩れるので、「CI で落とす」ためにここへ codify する。
  *
  * レイヤーの上下関係（上が上位）：
- *   app > pages > widgets > features > entities > shared
+ *   app > feature（画面ごと） > domain（業務ごと） > common（全体共通）
+ * フォルダ名は複数形・過去形を使わない（feature / domain / common は単数形）。
  */
-const layers = ['app', 'pages', 'widgets', 'features', 'entities', 'shared']
-const slicedLayers = ['pages', 'widgets', 'features', 'entities']
+const layers = ['app', 'feature', 'domain', 'common']
+const slicedLayers = ['feature', 'domain']
 
 // 「from 層が to 層を import したら違反」というルールを生成する
 function higherLayerRules() {
@@ -68,6 +69,6 @@ module.exports = {
     doNotFollow: { path: 'node_modules' },
     tsConfig: { fileName: 'tsconfig.json' },
     tsPreCompilationDeps: true,
-    exclude: { path: 'src/shared/api/generated' },
+    exclude: { path: 'src/common/api/openapi' },
   },
 }

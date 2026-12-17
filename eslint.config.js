@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint'
 // ESLint（flat config）。整形は Prettier に任せ、ここは「間違い・規約違反の検出」に専念する。
 // ルールを変えたいときは、このファイルを PR で議論する（個人のエディタ設定では変えない）。
 export default tseslint.config(
-  { ignores: ['dist', 'storybook-static', 'src/shared/api/generated'] },
+  { ignores: ['dist', 'storybook-static', 'src/common/api/openapi'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],

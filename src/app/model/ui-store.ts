@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 // アプリ全体で共有するUI状態（サイドバーの開閉など）は src/stores に置く。
-// feature 固有の状態は features/*/stores 側に置くのが bulletproof の流儀。
+// 画面固有の状態は feature 側（各画面フォルダの model）に置く。
 type UiState = {
   sidebarOpen: boolean
   toggleSidebar: () => void
