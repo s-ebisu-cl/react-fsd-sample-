@@ -86,7 +86,7 @@ react-fsd-sample/
     │   │       └── stat-cards.stories.tsx
     │   ├── case-list/
     │   │   ├── index.ts        # 公開API（画面＋絞り込みstore）
-    │   │   ├── model/case-filter-store.ts   # 絞り込み条件（Zustand）
+    │   │   ├── model/use-case-filter.ts     # 絞り込み条件（URLパラメータ）
     │   │   └── ui/
     │   │       ├── case-list-page.tsx
     │   │       └── case-filter-bar.tsx      # キーワード・ステータスの入力欄
