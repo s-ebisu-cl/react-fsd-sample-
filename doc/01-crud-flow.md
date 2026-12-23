@@ -6,12 +6,12 @@
 
 ```
 feature（画面）      … 下の層を組み立てるだけ
-  → domain の読み取りフック／feature の操作フック … TanStack Query
-  → domain の api 関数（case-api.ts が http / local を切替）
+  → feature/common の読み取りフック／feature の操作フック … TanStack Query
+  → feature/common の api 関数（case-api.ts が http / local を切替）
   → DB（サーバーの Postgres、またはブラウザ内蔵の Postgres）
 ```
 
-- 依存は一方向：app > feature > domain > common
+- 依存は一方向：app > feature（業務共通は feature/common） > common
 - 他スライスの参照は index.ts（公開API）経由のみ。dependency-cruiser が自動検査する
   （詳細は 05-consistency-tooling.md）
 
@@ -20,16 +20,16 @@ feature（画面）      … 下の層を組み立てるだけ
 ### 一覧・ダッシュボード（Read）
 
 1. `feature/case-list/ui/case-list-page.tsx`（ダッシュボードは `feature/dashboard/`）が
-   `domain/case` の `useCases()` を呼ぶ
-2. `domain/case/api/use-cases.ts` の `useCases()` →
+   `feature/common/case` の `useCases()` を呼ぶ
+2. `feature/common/case/api/use-cases.ts` の `useCases()` →
    `useQuery({ queryKey: caseKeys.all, queryFn: fetchCases })`
    （クエリキーは caseKeys ファクトリで一元管理）
-3. http版：`domain/case/api/case-http-api.ts` → Orval 生成クライアント
+3. http版：`feature/common/case/api/case-http-api.ts` → Orval 生成クライアント
    （`common/api/openapi/endpoints.ts` の `listCases()`）→ `server/index.ts` の
    `app.get('/api/cases')` → Postgres へ SELECT
-4. local版：`domain/case/api/case-local-api.ts` → `common/api/local-db.ts` の
+4. local版：`feature/common/case/api/case-local-api.ts` → `common/api/local-db.ts` の
    `getLocalDb()` → ブラウザ内蔵 Postgres へ同じ SELECT
-5. 結果は Query のキャッシュ経由で `domain/case` の CaseTable が描画
+5. 結果は Query のキャッシュ経由で `feature/common/case` の CaseTable が描画
 
 ### 詳細（Read）
 
@@ -54,11 +54,11 @@ feature（画面）      … 下の層を組み立てるだけ
 
 ### 取引先一覧（Read のみ）
 
-- `feature/client-list` → `domain/client` の `useClients()` → `fetchClients()`
+- `feature/client-list` → `feature/common/client` の `useClients()` → `fetchClients()`
 - http は生成クライアントの `listClients()`、local は SELECT
 
 ## ポイント
 
-- 読み取りは domain、書き込み（ユーザー操作）は使う画面の feature フォルダ、と関心事で分ける
+- 読み取りは feature/common、書き込み（ユーザー操作）は使う画面の feature フォルダ、と関心事で分ける
 - 向き先（サーバー／ブラウザ内 Postgres）が変わっても、変わるのは entity の api 実装だけ
 - http の通信コードは手書きせず、OpenAPI から生成する（05 参照）

@@ -3,11 +3,10 @@
  * 口約束の規約は崩れるので、「CI で落とす」ためにここへ codify する。
  *
  * レイヤーの上下関係（上が上位）：
- *   app > feature（画面ごと） > domain（業務ごと） > common（全体共通）
- * フォルダ名は複数形・過去形を使わない（feature / domain / common は単数形）。
+ *   app > feature（画面ごと。業務ごとの共通は feature/common） > common（全体共通）
+ * フォルダ名は複数形・過去形を使わない（feature / common は単数形）。
  */
-const layers = ['app', 'feature', 'domain', 'common']
-const slicedLayers = ['feature', 'domain']
+const layers = ['app', 'feature', 'common']
 
 // 「from 層が to 層を import したら違反」というルールを生成する
 function higherLayerRules() {
@@ -31,31 +30,45 @@ module.exports = {
   forbidden: [
     ...higherLayerRules(),
     {
-      name: 'no-cross-slice-imports',
-      comment: '同じ層の別スライスを直接 import できない（連携は上の層で組み立てる）',
+      name: 'no-cross-screen-imports',
+      comment: '画面フォルダ同士は直接 import できない（共用は feature/common か common へ）',
       severity: 'error',
-      from: { path: `^src/(${slicedLayers.join('|')})/([^/]+)/` },
+      from: { path: '^src/feature/(?!common/)([^/]+)/' },
       to: {
-        path: `^src/$1/`,
-        pathNot: `^src/$1/$2/`,
+        path: '^src/feature/(?!common/)',
+        pathNot: '^src/feature/$1/',
+      },
+    },
+    {
+      name: 'no-screen-import-from-feature-common',
+      comment: 'feature/common（業務ごとの共通）は画面フォルダを import できない',
+      severity: 'error',
+      from: { path: '^src/feature/common/' },
+      to: { path: '^src/feature/(?!common/)' },
+    },
+    {
+      name: 'no-cross-business-imports',
+      comment: 'feature/common の業務フォルダ同士は直接 import できない',
+      severity: 'error',
+      from: { path: '^src/feature/common/([^/]+)/' },
+      to: {
+        path: '^src/feature/common/',
+        pathNot: '^src/feature/common/$1/',
       },
     },
     {
       name: 'only-via-public-api',
-      comment: '他スライスの内部（ui/api/model 配下）へ直接 import できない。スライスの index.ts（公開API）経由のみ',
+      comment: '業務フォルダの内部（ui/api/model 配下）へ直接 import できない。index.ts（公開API）経由のみ',
       severity: 'error',
-      from: { path: `^src/(${slicedLayers.join('|')})/([^/]+)/` },
-      to: {
-        path: `^src/$1/[^/]+/(ui|api|model)/`,
-        pathNot: `^src/$1/$2/`,
-      },
+      from: { path: '^src/feature/(?!common/)[^/]+/' },
+      to: { path: '^src/feature/common/[^/]+/(ui|api|model)/' },
     },
     {
       name: 'only-via-public-api-from-app',
-      comment: 'app 層からも、スライス内部への直接 import は禁止（公開API経由のみ）',
+      comment: 'app 層からも、画面・業務フォルダ内部への直接 import は禁止（公開API経由のみ）',
       severity: 'error',
       from: { path: '^src/(app|main\\.tsx)' },
-      to: { path: `^src/(${slicedLayers.join('|')})/[^/]+/(ui|api|model)/` },
+      to: { path: '^src/feature/(common/)?[^/]+/(ui|api|model)/' },
     },
     {
       name: 'no-circular',

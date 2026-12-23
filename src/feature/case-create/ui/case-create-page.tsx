@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/common/ui/molecule/feedback'
 import { useCreateCase } from '../api/use-create-case'
-import { CaseForm, toCaseInput } from '@/domain/case'
+import { CaseForm, toCaseInput } from '@/feature/common/case'
 
 export function CaseCreatePage() {
   const navigate = useNavigate()

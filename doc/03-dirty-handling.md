@@ -1,7 +1,7 @@
 # dirty（未保存の変更）と離脱時の処理
 
 案件の登録・編集フォームで、入力途中のままページを離れようとしたときの処理。
-実装はすべて `domain/case/ui/case-form.tsx` に集約している。
+実装はすべて `feature/common/case/ui/case-form.tsx` に集約している。
 
 ## dirty の判定
 

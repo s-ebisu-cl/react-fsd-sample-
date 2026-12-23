@@ -2,7 +2,7 @@ import { Box, CircularProgress, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 
 // 中くらいの部品（molecule）：見出しと操作ボタン、状態表示など、画面で繰り返す定型の組み合わせ。
-// 特定の業務に依存する部品は domain/*/ui か feature 側に置く。
+// 特定の業務に依存する部品は feature/common/*/ui か feature 側に置く。
 
 export function PageHeader({ title, action }: { title: string; action?: ReactNode }) {
   return (

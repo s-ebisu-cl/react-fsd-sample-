@@ -1,5 +1,5 @@
 import { Box, Card, CardContent, Typography } from '@mui/material'
-import { CASE_STATUSES, type CaseItem } from '@/domain/case'
+import { CASE_STATUSES, type CaseItem } from '@/feature/common/case'
 import { formatCurrency } from '@/common/lib/format'
 
 // ダッシュボードは cases feature の「公開API（useCases フック）」経由でデータを受け取る。

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { caseKeys, updateCase, type CaseInput } from '@/domain/case'
+import { caseKeys, updateCase, type CaseInput } from '@/feature/common/case'
 
 export function useUpdateCase(id: string) {
   const queryClient = useQueryClient()

@@ -1,5 +1,5 @@
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/molecule/feedback'
-import { useClients } from '@/domain/client'
+import { useClients } from '@/feature/common/client'
 import { ClientTable } from './client-table'
 
 export function ClientListPage() {

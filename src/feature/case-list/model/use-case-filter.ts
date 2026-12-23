@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { CASE_STATUSES, type CaseStatus } from '@/domain/case'
+import { CASE_STATUSES, type CaseStatus } from '@/feature/common/case'
 
 export type CaseFilterStatus = CaseStatus | 'すべて'
 

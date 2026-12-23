@@ -1,5 +1,5 @@
 import { MenuItem, Stack, TextField } from '@mui/material'
-import { CASE_STATUSES } from '@/domain/case'
+import { CASE_STATUSES } from '@/feature/common/case'
 import { SearchField } from '@/common/ui/molecule/search-field'
 import { useCaseFilter, type CaseFilterStatus } from '../model/use-case-filter'
 

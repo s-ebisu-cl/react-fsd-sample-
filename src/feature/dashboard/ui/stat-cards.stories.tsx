@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { CaseItem } from '@/domain/case'
+import type { CaseItem } from '@/feature/common/case'
 import { StatCards } from './stat-cards'
 
 const sampleCases: CaseItem[] = [

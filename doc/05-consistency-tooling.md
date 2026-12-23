@@ -19,7 +19,7 @@ CI（`.github/workflows/ci.yml`）でも同じ `npm run check` と Storybook の
   整形ルールは持たない（`eslint-config-prettier` で競合回避）
 - 命名規則の機械化の一例として、型名の PascalCase を `@typescript-eslint/naming-convention` で強制
 - フックのルール（依存配列など）は `eslint-plugin-react-hooks` が検出
-- 既知の警告 1 件：`domain/case/ui/case-form.tsx` が部品と変換関数（toCaseInput）を
+- 既知の警告 1 件：`feature/common/case/ui/case-form.tsx` が部品と変換関数（toCaseInput）を
   同居させているための react-refresh 警告。実害はないため warn のまま許容している
 
 ## dependency-cruiser（依存方向の自動検査）
@@ -34,7 +34,7 @@ CI（`.github/workflows/ci.yml`）でも同じ `npm run check` と Storybook の
 | no-circular                   | 循環依存は違反                                                            |
 
 実行：`npm run depcruise`（現状 68 モジュール・違反 0 件を確認済み。
-domain から feature を import する違反コードを試しに入れると即座に検出されることも確認済み）
+feature/common から画面フォルダを import する違反コードを試しに入れると即座に検出されることも確認済み）
 
 ## TypeScript strict
 
@@ -54,7 +54,7 @@ domain から feature を import する違反コードを試しに入れると�
 - API の定義元は `openapi.yaml`（Express の実装と対応）
 - `npm run gen:api` で `src/common/api/openapi/` にクライアントと型を生成（Orval、fetch クライアント）
 - 通信の共通作法（URL 解決・エラー処理）は `src/common/api/http-mutator.ts` に集約し、生成コードは触らない
-- domain の http 実装（`case-http-api.ts` 等）は生成関数の薄いラッパー。
+- feature/common の http 実装（`case-http-api.ts` 等）は生成関数の薄いラッパー。
   手書き fetch は置かないので、画面ごとの書き方のばらつきが生まれない
 - 生成物は ESLint / Prettier / dependency-cruiser の対象外（`.prettierignore` と各設定で除外）
 

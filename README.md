@@ -1,9 +1,9 @@
-# 業務アプリサンプル（feature / domain / common 構成版）
+# 業務アプリサンプル（feature / common 構成版）
 
 大規模・多人数開発を想定した React 業務アプリ（案件管理）のサンプルです。
 Feature-Sliced Design（FSD）の考え方（層・スライス・公開API・依存方向）を基に、
 フォルダ名は複数形・過去形を使わず単数形に統一しています
-（feature＝画面ごと、domain＝業務ごと、common＝全体共通）。
+（feature＝画面ごと、feature/common＝業務ごとの共通、common＝全体共通）。
 書き方と依存方向を機械的に揃える仕組みまで入れた版です。
 
 ## ドキュメント
@@ -103,37 +103,37 @@ react-fsd-sample/
     │   │   ├── index.ts
     │   │   ├── api/use-update-case.ts       # 更新の mutation フック
     │   │   └── ui/case-edit-page.tsx
-    │   └── client-list/
-    │       ├── index.ts
-    │       └── ui/
-    │           ├── client-list-page.tsx
-    │           └── client-table.tsx         # 取引先テーブル
-    │
-    ├── domain/                 # 業務ごと（業務データの単位）
-    │   ├── case/
-    │   │   ├── index.ts        # 公開API（外はここ経由でのみ参照）
-    │   │   ├── model/
-    │   │   │   ├── types.ts    # CaseItem / CaseInput、ステータス・優先度の定義
-    │   │   │   └── schema.ts   # フォームの Zod スキーマ（バリデーション定義元）
-    │   │   ├── api/
-    │   │   │   ├── case-api.ts        # 入口（http / local の切替）
-    │   │   │   ├── case-http-api.ts   # http 実装（Orval 生成クライアントのラッパー）
-    │   │   │   ├── case-local-api.ts  # local 実装（ブラウザ内蔵 Postgres へ SQL）
-    │   │   │   └── use-cases.ts       # 取得フック（useCases / useCase）とクエリキー
+    │   ├── client-list/
+    │   │   ├── index.ts
     │   │   └── ui/
-    │   │       ├── case-form.tsx      # 登録・編集共通フォーム（dirty 処理含む）
-    │   │       ├── case-table.tsx     # 案件テーブル（一覧・ダッシュボード共用）
-    │   │       ├── case-table.stories.tsx
-    │   │       ├── status-chip.tsx    # ステータス・優先度の色付き表示
-    │   │       └── status-chip.stories.tsx
-    │   └── client/
-    │       ├── index.ts
-    │       ├── model/types.ts         # Client 型
-    │       └── api/
-    │           ├── client-api.ts      # 入口（http / local の切替）
-    │           ├── client-http-api.ts
-    │           ├── client-local-api.ts
-    │           └── use-clients.ts     # 取得フック（useClients）
+    │   │       ├── client-list-page.tsx
+    │   │       └── client-table.tsx         # 取引先テーブル
+    │   │
+    │   └── common/             # 業務ごとの共通（業務データの単位）
+    │       ├── case/
+    │       │   ├── index.ts        # 公開API（外はここ経由でのみ参照）
+    │       │   ├── model/
+    │       │   │   ├── types.ts    # CaseItem / CaseInput、ステータス・優先度の定義
+    │       │   │   └── schema.ts   # フォームの Zod スキーマ（バリデーション定義元）
+    │       │   ├── api/
+    │       │   │   ├── case-api.ts        # 入口（http / local の切替）
+    │       │   │   ├── case-http-api.ts   # http 実装（Orval 生成クライアントのラッパー）
+    │       │   │   ├── case-local-api.ts  # local 実装（ブラウザ内蔵 Postgres へ SQL）
+    │       │   │   └── use-cases.ts       # 取得フック（useCases / useCase）とクエリキー
+    │       │   └── ui/
+    │       │       ├── case-form.tsx      # 登録・編集共通フォーム（dirty 処理含む）
+    │       │       ├── case-table.tsx     # 案件テーブル（一覧・ダッシュボード共用）
+    │       │       ├── case-table.stories.tsx
+    │       │       ├── status-chip.tsx    # ステータス・優先度の色付き表示
+    │       │       └── status-chip.stories.tsx
+    │       └── client/
+    │           ├── index.ts
+    │           ├── model/types.ts         # Client 型
+    │           └── api/
+    │               ├── client-api.ts      # 入口（http / local の切替）
+    │               ├── client-http-api.ts
+    │               ├── client-local-api.ts
+    │               └── use-clients.ts     # 取得フック（useClients）
     │
     └── common/                 # 全体共通（業務に依存しない部品・基盤）
         ├── ui/                        # 共通部品（大きさで3分割、doc/07 参照）
@@ -154,7 +154,7 @@ react-fsd-sample/
             └── env.ts                 # 環境変数の読み取り（VITE_DATA_MODE 等）
 ```
 
-依存は下向きのみ（app > feature > domain > common）、他スライスの参照は index.ts（公開API）経由のみ。
+依存は下向きのみ（app > feature（業務共通は feature/common） > common）、他スライスの参照は index.ts（公開API）経由のみ。
 フォルダ名は複数形・過去形を使わない。
 ルールの詳細と前の構成との対応は doc/04、自動検査の仕組みは doc/05 を参照。
 
