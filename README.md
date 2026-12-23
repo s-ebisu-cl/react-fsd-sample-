@@ -14,6 +14,7 @@ Feature-Sliced Design（FSD）の考え方（層・スライス・公開API・�
 - [フォルダ構成（層・スライスと、前の構成との対応）](doc/04-folder-structure.md)
 - [書き方・部品を機械的に揃える仕組み](doc/05-consistency-tooling.md)
 - [状態の置き場と保持ポリシー](doc/06-state-policy.md)
+- [共通コンポーネントの扱い（小・中・大と継承）](doc/07-common-component.md)
 
 ## 動かし方
 
@@ -135,10 +136,10 @@ react-fsd-sample/
     │           └── use-clients.ts     # 取得フック（useClients）
     │
     └── common/                 # 全体共通（業務に依存しない部品・基盤）
-        ├── ui/
-        │   ├── feedback.tsx           # PageHeader / Loading / Error / Empty 表示
-        │   ├── confirm-dialog.tsx     # 確認ダイアログ（共通部品）
-        │   └── confirm-dialog.stories.tsx
+        ├── ui/                        # 共通部品（大きさで3分割、doc/07 参照）
+        │   ├── atom/                  # 小さい部品（app-button）
+        │   ├── molecule/              # 中くらいの部品（search-field、feedback）
+        │   └── organism/              # 大きい部品（confirm-dialog、data-table）
         ├── api/
         │   ├── http-mutator.ts        # 生成クライアント用 fetch（共通作法の集約）
         │   ├── local-db.ts            # ブラウザ内蔵 Postgres（PGlite）の初期化と seed

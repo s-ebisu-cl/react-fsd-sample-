@@ -1,43 +1,24 @@
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import { PriorityChip, StatusChip } from './status-chip'
 import { formatCurrency, formatDate } from '@/common/lib/format'
+import { DataTable, type DataTableColumn } from '@/common/ui/organism/data-table'
 import type { CaseItem } from '../model/types'
+
+// 大きい共通部品（DataTable）の「特化」：表の枠組みは共通部品に任せ、
+// ここでは案件という業務の列定義だけを与える。業務を知るのは domain 側だけである。
+const COLUMNS: DataTableColumn<CaseItem>[] = [
+  { key: 'title', header: '件名', render: (c) => c.title },
+  { key: 'clientName', header: '取引先', render: (c) => c.clientName },
+  { key: 'assignee', header: '担当者', render: (c) => c.assignee },
+  { key: 'status', header: 'ステータス', render: (c) => <StatusChip status={c.status} /> },
+  { key: 'priority', header: '優先度', render: (c) => <PriorityChip priority={c.priority} /> },
+  { key: 'dueDate', header: '期日', render: (c) => formatDate(c.dueDate) },
+  { key: 'amount', header: '金額', align: 'right', render: (c) => formatCurrency(c.amount) },
+]
 
 export function CaseTable({ cases }: { cases: CaseItem[] }) {
   const navigate = useNavigate()
   return (
-    <TableContainer component={Paper}>
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableCell>件名</TableCell>
-            <TableCell>取引先</TableCell>
-            <TableCell>担当者</TableCell>
-            <TableCell>ステータス</TableCell>
-            <TableCell>優先度</TableCell>
-            <TableCell>期日</TableCell>
-            <TableCell align="right">金額</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {cases.map((c) => (
-            <TableRow key={c.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate(`/cases/${c.id}`)}>
-              <TableCell>{c.title}</TableCell>
-              <TableCell>{c.clientName}</TableCell>
-              <TableCell>{c.assignee}</TableCell>
-              <TableCell>
-                <StatusChip status={c.status} />
-              </TableCell>
-              <TableCell>
-                <PriorityChip priority={c.priority} />
-              </TableCell>
-              <TableCell>{formatDate(c.dueDate)}</TableCell>
-              <TableCell align="right">{formatCurrency(c.amount)}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <DataTable columns={COLUMNS} rows={cases} rowKey={(c) => c.id} onRowClick={(c) => navigate(`/cases/${c.id}`)} />
   )
 }

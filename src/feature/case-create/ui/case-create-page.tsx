@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { PageHeader } from '@/common/ui/feedback'
+import { PageHeader } from '@/common/ui/molecule/feedback'
 import { useCreateCase } from '../api/use-create-case'
 import { CaseForm, toCaseInput } from '@/domain/case'
 

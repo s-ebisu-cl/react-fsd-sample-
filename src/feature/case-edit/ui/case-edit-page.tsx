@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { ErrorState, LoadingState, PageHeader } from '@/common/ui/feedback'
+import { ErrorState, LoadingState, PageHeader } from '@/common/ui/molecule/feedback'
 import { useCase } from '@/domain/case'
 import { useUpdateCase } from '../api/use-update-case'
 import { CaseForm, toCaseInput } from '@/domain/case'

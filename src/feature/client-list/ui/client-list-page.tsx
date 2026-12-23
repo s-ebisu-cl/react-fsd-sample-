@@ -1,4 +1,4 @@
-import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/feedback'
+import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/molecule/feedback'
 import { useClients } from '@/domain/client'
 import { ClientTable } from './client-table'
 

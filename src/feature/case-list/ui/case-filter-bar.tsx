@@ -1,20 +1,17 @@
 import { MenuItem, Stack, TextField } from '@mui/material'
 import { CASE_STATUSES } from '@/domain/case'
+import { SearchField } from '@/common/ui/molecule/search-field'
 import { useCaseFilter, type CaseFilterStatus } from '../model/use-case-filter'
 
-// 検索条件の入力部品。条件そのものは URL パラメータが保持する
+// 検索条件の入力部品。条件そのものは URL パラメータが保持する。
+// キーワード入力は中くらいの共通部品（SearchField）を使い、
+// ステータスの選択肢という業務知識はこの画面側が持つ。
 export function CaseFilterBar() {
   const { keyword, status, setKeyword, setStatus } = useCaseFilter()
 
   return (
     <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-      <TextField
-        label="キーワード検索"
-        value={keyword}
-        onChange={(e) => setKeyword(e.target.value)}
-        sx={{ minWidth: 280 }}
-        size="small"
-      />
+      <SearchField label="キーワード検索" value={keyword} onChange={setKeyword} />
       <TextField
         label="ステータス"
         select

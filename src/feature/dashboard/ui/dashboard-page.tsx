@@ -1,5 +1,5 @@
 import { Typography } from '@mui/material'
-import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/feedback'
+import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/molecule/feedback'
 import { useCases } from '@/domain/case'
 import { CaseTable } from '@/domain/case'
 import { StatCards } from './stat-cards'
