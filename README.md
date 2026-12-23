@@ -137,9 +137,9 @@ react-fsd-sample/
     │
     └── common/                 # 全体共通（業務に依存しない部品・基盤）
         ├── ui/                        # 共通部品（大きさで3分割、doc/07 参照）
-        │   ├── atom/                  # 小さい部品（app-button）
-        │   ├── molecule/              # 中くらいの部品（search-field、feedback）
-        │   └── organism/              # 大きい部品（confirm-dialog、data-table）
+        │   ├── base/                  # 最小の部品（app-button）
+        │   ├── part/                  # 組み合わせ部品（search-field、feedback）
+        │   └── block/                 # 画面のまとまり（confirm-dialog、data-table）
         ├── api/
         │   ├── http-mutator.ts        # 生成クライアント用 fetch（共通作法の集約）
         │   ├── local-db.ts            # ブラウザ内蔵 Postgres（PGlite）の初期化と seed

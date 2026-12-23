@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { PriorityChip, StatusChip } from './status-chip'
 import { formatCurrency, formatDate } from '@/common/lib/format'
-import { DataTable, type DataTableColumn } from '@/common/ui/organism/data-table'
+import { DataTable, type DataTableColumn } from '@/common/ui/block/data-table'
 import type { CaseItem } from '../model/types'
 
 // 大きい共通部品（DataTable）の「特化」：表の枠組みは共通部品に任せ、

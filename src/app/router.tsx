@@ -6,7 +6,7 @@ import { CaseDetailPage } from '@/feature/case-detail'
 import { CaseCreatePage } from '@/feature/case-create'
 import { CaseEditPage } from '@/feature/case-edit'
 import { ClientListPage } from '@/feature/client-list'
-import { ErrorState } from '@/common/ui/molecule/feedback'
+import { ErrorState } from '@/common/ui/part/feedback'
 
 // ルーティング定義は app/router.tsx に集約する。
 // feature（画面）は下の層（feature/common / common）を組み立てるだけ。

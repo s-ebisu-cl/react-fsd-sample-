@@ -1,6 +1,6 @@
 import { MenuItem, Stack, TextField } from '@mui/material'
 import { CASE_STATUSES } from '@/feature/common/case'
-import { SearchField } from '@/common/ui/molecule/search-field'
+import { SearchField } from '@/common/ui/part/search-field'
 import { useCaseFilter, type CaseFilterStatus } from '../model/use-case-filter'
 
 // 検索条件の入力部品。条件そのものは URL パラメータが保持する。

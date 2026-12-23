@@ -1,7 +1,7 @@
 import { Button } from '@mui/material'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/molecule/feedback'
+import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/part/feedback'
 import { useCases } from '@/feature/common/case'
 import { CaseFilterBar } from './case-filter-bar'
 import { CaseTable } from '@/feature/common/case'
