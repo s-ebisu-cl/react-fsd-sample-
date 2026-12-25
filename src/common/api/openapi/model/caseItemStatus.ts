@@ -3,7 +3,7 @@
  * Do not edit manually.
  * 業務アプリサンプル API
  * server/index.ts（Express + Postgres）の API 定義。
- * この定義から Orval でクライアント（src/shared/api/generated）を自動生成する。
+ * この定義から Orval でクライアント（src/common/api/openapi）を自動生成する。
  * API を変えたら、まずこのファイルを直して `npm run gen:api` を実行する。
  *
  * OpenAPI spec version: 1.0.0
