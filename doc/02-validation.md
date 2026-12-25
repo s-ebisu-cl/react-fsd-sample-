@@ -6,8 +6,8 @@
 
 | 場所                                         | 役割                                           |
 | -------------------------------------------- | ---------------------------------------------- |
-| `feature/common/case/model/schema.ts`        | 検証ルールの定義（Zod スキーマ）＝唯一の定義元 |
-| `feature/common/case/ui/case-form.tsx`       | スキーマをフォームに接続し、エラーを表示       |
+| `feature/case-common/model/schema.ts`        | 検証ルールの定義（Zod スキーマ）＝唯一の定義元 |
+| `feature/case-common/ui/case-form.tsx`       | スキーマをフォームに接続し、エラーを表示       |
 | DB（`server/db.ts` / `src/lib/local-db.ts`） | 最終防衛線（CHECK 制約）                       |
 
 ## ルールの定義（caseFormSchema）

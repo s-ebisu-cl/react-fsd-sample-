@@ -9,7 +9,7 @@ import { ClientListPage } from '@/feature/client-list'
 import { ErrorState } from '@/common/ui/part/feedback'
 
 // ルーティング定義は app/router.tsx に集約する。
-// feature（画面）は下の層（feature/common / common）を組み立てるだけ。
+// feature（画面）は下の層（feature/<業務>-common / common）を組み立てるだけ。
 // basename はビルド時の base（GitHub Pages では /<リポジトリ名>/）に合わせる。
 // これがないと Pages のサブパス配信で全画面「ページが見つかりません」になる。
 export const router = createBrowserRouter(

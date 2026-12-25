@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorState, LoadingState, PageHeader } from '@/common/ui/part/feedback'
-import { useCase } from '@/feature/common/case'
+import { useCase } from '@/feature/case-common'
 import { useUpdateCase } from '../api/use-update-case'
-import { CaseForm, toCaseInput } from '@/feature/common/case'
+import { CaseForm, toCaseInput } from '@/feature/case-common'
 
 export function CaseEditPage() {
   const { id = '' } = useParams()

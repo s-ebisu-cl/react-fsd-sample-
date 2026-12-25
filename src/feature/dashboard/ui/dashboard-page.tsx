@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material'
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/part/feedback'
-import { useCases } from '@/feature/common/case'
-import { CaseTable } from '@/feature/common/case'
+import { useCases } from '@/feature/case-common'
+import { CaseTable } from '@/feature/case-common'
 import { StatCards } from './stat-cards'
 
 // ルート（画面）は app/routes に置き、feature の部品やフックを組み合わせて画面を構成する。

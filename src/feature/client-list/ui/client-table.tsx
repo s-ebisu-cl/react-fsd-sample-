@@ -1,5 +1,5 @@
 import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'
-import type { Client } from '@/feature/common/client'
+import type { Client } from '@/feature/client-common'
 
 export function ClientTable({ clients }: { clients: Client[] }) {
   return (

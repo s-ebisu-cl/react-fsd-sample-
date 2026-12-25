@@ -2,9 +2,9 @@ import { Button } from '@mui/material'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/part/feedback'
-import { useCases } from '@/feature/common/case'
+import { useCases } from '@/feature/case-common'
 import { CaseFilterBar } from './case-filter-bar'
-import { CaseTable } from '@/feature/common/case'
+import { CaseTable } from '@/feature/case-common'
 import { useCaseFilter } from '../model/use-case-filter'
 
 export function CaseListPage() {

@@ -3,7 +3,7 @@
  * 口約束の規約は崩れるので、「CI で落とす」ためにここへ codify する。
  *
  * レイヤーの上下関係（上が上位）：
- *   app > feature（画面ごと。業務ごとの共通は feature/common） > common（全体共通）
+ *   app > feature（画面ごと。業務ごとの共通は feature/<業務>-common） > common（全体共通）
  * フォルダ名は複数形・過去形を使わない（feature / common は単数形）。
  */
 const layers = ['app', 'feature', 'common']
@@ -31,44 +31,44 @@ module.exports = {
     ...higherLayerRules(),
     {
       name: 'no-cross-screen-imports',
-      comment: '画面フォルダ同士は直接 import できない（共用は feature/common か common へ）',
+      comment: '画面フォルダ同士は直接 import できない（共用は <業務>-common か common へ）',
       severity: 'error',
-      from: { path: '^src/feature/(?!common/)([^/]+)/' },
+      from: { path: '^src/feature/(?![^/]+-common/)([^/]+)/' },
       to: {
-        path: '^src/feature/(?!common/)',
+        path: '^src/feature/(?![^/]+-common/)',
         pathNot: '^src/feature/$1/',
       },
     },
     {
-      name: 'no-screen-import-from-feature-common',
-      comment: 'feature/common（業務ごとの共通）は画面フォルダを import できない',
+      name: 'no-screen-import-from-business-common',
+      comment: '<業務>-common（業務ごとの共通）は画面フォルダを import できない',
       severity: 'error',
-      from: { path: '^src/feature/common/' },
-      to: { path: '^src/feature/(?!common/)' },
+      from: { path: '^src/feature/[^/]+-common/' },
+      to: { path: '^src/feature/(?![^/]+-common/)' },
     },
     {
       name: 'no-cross-business-imports',
-      comment: 'feature/common の業務フォルダ同士は直接 import できない',
+      comment: '<業務>-common フォルダ同士は直接 import できない',
       severity: 'error',
-      from: { path: '^src/feature/common/([^/]+)/' },
+      from: { path: '^src/feature/([^/]+-common)/' },
       to: {
-        path: '^src/feature/common/',
-        pathNot: '^src/feature/common/$1/',
+        path: '^src/feature/[^/]+-common/',
+        pathNot: '^src/feature/$1/',
       },
     },
     {
       name: 'only-via-public-api',
       comment: '業務フォルダの内部（ui/api/model 配下）へ直接 import できない。index.ts（公開API）経由のみ',
       severity: 'error',
-      from: { path: '^src/feature/(?!common/)[^/]+/' },
-      to: { path: '^src/feature/common/[^/]+/(ui|api|model)/' },
+      from: { path: '^src/feature/(?![^/]+-common/)[^/]+/' },
+      to: { path: '^src/feature/[^/]+-common/(ui|api|model)/' },
     },
     {
       name: 'only-via-public-api-from-app',
       comment: 'app 層からも、画面・業務フォルダ内部への直接 import は禁止（公開API経由のみ）',
       severity: 'error',
       from: { path: '^src/(app|main\\.tsx)' },
-      to: { path: '^src/feature/(common/)?[^/]+/(ui|api|model)/' },
+      to: { path: '^src/feature/[^/]+/(ui|api|model)/' },
     },
     {
       name: 'no-circular',

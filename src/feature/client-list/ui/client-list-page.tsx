@@ -1,5 +1,5 @@
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '@/common/ui/part/feedback'
-import { useClients } from '@/feature/common/client'
+import { useClients } from '@/feature/client-common'
 import { ClientTable } from './client-table'
 
 export function ClientListPage() {
